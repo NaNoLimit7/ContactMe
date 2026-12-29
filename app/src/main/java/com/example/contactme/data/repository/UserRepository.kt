@@ -34,7 +34,7 @@ class UserRepository(
         api.getCurrentUser().data ?: throw Exception("Data user tidak ditemukan")
     }
 
-    suspend fun updateCurrentUser(name: String, password: String): Result<User> = runCatching {
+    suspend fun updateCurrentUser(name: String?, password: String?): Result<User> = runCatching {
         api.updateCurrentUser(UpdateUserRequest(name, password)).data
             ?: throw Exception("Gagal memperbarui profil")
     }
